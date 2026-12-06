@@ -1,0 +1,27 @@
+{
+  "unit": "app/modules/parsers/csv/table_detection.py",
+  "files": 2,
+  "fingerprint": "2405b9d1b1b127ac",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 132,
+  "cases_hash": "5590bdfedb837e7f",
+  "coverage": {
+    "lines": 86,
+    "reached": 85,
+    "files": [
+      {
+        "file": "app/modules/parsers/csv/table_detection.py",
+        "lines": 86,
+        "reached": 85,
+        "missed": "146"
+      }
+    ]
+  },
+  "generated": 132,
+  "dropped": 0,
+  "inapplicable": 0
+}

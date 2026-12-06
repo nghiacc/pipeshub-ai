@@ -1,0 +1,70 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "app/modules/parsers/csv/table_detection.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "csv_tables",
+  "exports": [
+    {
+      "name": "read_csv_tables",
+      "file": "app/modules/parsers/csv/table_detection.py",
+      "line": 175,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "pybytes | string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "delimiter",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\",\""
+        },
+        {
+          "name": "quotechar",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "'\"'"
+        }
+      ],
+      "returns": "Record<string, unknown>[] | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "read_raw_rows",
+      "file": "app/modules/parsers/csv/table_detection.py",
+      "line": 28,
+      "reason": "a TextIO stays with Python's csv module"
+    },
+    {
+      "name": "get_table",
+      "file": "app/modules/parsers/csv/table_detection.py",
+      "line": 33,
+      "reason": "in-process regions stay in Python; the worker enters through read_csv_tables"
+    },
+    {
+      "name": "find_tables",
+      "file": "app/modules/parsers/csv/table_detection.py",
+      "line": 126,
+      "reason": "rows are already Python; the worker enters through read_csv_tables"
+    },
+    {
+      "name": "DelimitedReadError",
+      "file": "app/modules/parsers/csv/table_detection.py",
+      "line": 24,
+      "reason": "class: inherits from ValueError"
+    }
+  ],
+  "end_state": "bindings"
+}
