@@ -30,6 +30,19 @@ RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
     playwright install chromium
 
 
+# The CSV worker's Rust reader, built with the base image's pinned toolchain.
+# The runtime image does not carry cargo; it only carries the extension.
+FROM ${PYTHON_DEPS_IMAGE} AS csv-tables
+WORKDIR /src
+COPY backend/python/rust/csv_tables/Cargo.toml \
+     backend/python/rust/csv_tables/Cargo.lock \
+     backend/python/rust/csv_tables/build.rs \
+     ./
+COPY backend/python/rust/csv_tables/src ./src
+ENV PYO3_PYTHON=/usr/local/bin/python3
+RUN cargo build --locked --release
+
+
 FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS node-runtime
 
 FROM ${RUNTIME_BASE_IMAGE} AS runtime-base
@@ -178,6 +191,10 @@ COPY --from=frontend-build /out ./backend/dist/public
 COPY backend/python/app/ /app/python/app/
 COPY backend/python/harness_core/ /app/python/harness_core/
 COPY backend/python/harness_engines/ /app/python/harness_engines/
+# Beside the app, where table_detection.py loads it. A missing library keeps the Python reader.
+COPY backend/python/rust/csv_tables/python/csv_tables /app/python/rust/csv_tables/python/csv_tables
+COPY --from=csv-tables /src/target/release/libcsv_tables.so \
+     /app/python/rust/csv_tables/python/csv_tables/_native.abi3.so
 # The engine image build files (Dockerfiles, licences, the pinned tool locks), beside this release's allowlist, so
 # `install.sh --enable-engines` builds the engine images from the pinned app image instead of downloading source it
 # could not verify (supply chain DOWNLOAD-HASH). The installer copies them out with harness_engines' allowlist.json and
@@ -189,7 +206,9 @@ RUN sh /app/engine-src/deployment/sandbox-images/check-build-files.sh /app/pytho
 # Bytecode for the app's own code, built here: the code is root-owned and the services run as uid 1000, so none can
 # write __pycache__, and every process compiled every module it imports on every start. That cost each service its
 # start time and kept the compiler's peak in its heap: the idle harness worker held about 45 MiB of it (R25OPS-FU-1).
-RUN python -m compileall -q -j 0 /app/python/app /app/python/harness_core /app/python/harness_engines
+RUN python -m compileall -q -j 0 /app/python/app /app/python/harness_core /app/python/harness_engines \
+        /app/python/rust/csv_tables/python \
+ && cd /app/python && python -c 'from app.modules.parsers.csv.table_detection import read_csv_tables, _CsvTablesRust; assert _CsvTablesRust.fn, "csv_tables did not load"; rows = read_csv_tables(b"id,name\n1,Ada\n")[0]["raw_rows"]; assert rows == [["id", "name"], ["1", "Ada"]]'
 
 # The durable worker imports the query container directly, unlike query_main
 # which imports edition_config first. Instantiate it during the image build so

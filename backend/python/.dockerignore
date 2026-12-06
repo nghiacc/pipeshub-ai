@@ -1,0 +1,4 @@
+rust/csv_tables/target
+rust/csv_tables/**/__pycache__
+**/__pycache__
+**/*.pyc
