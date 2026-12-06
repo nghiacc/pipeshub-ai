@@ -1,4 +1,4 @@
-# The CSV parse worker's Rust reader. abi3, so the bookworm interpreter is enough;
+# The parse worker's Rust readers. abi3, so the bookworm interpreter is enough;
 # the indexing image runs CPython 3.12 and loads the same .so.
 FROM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS csv-tables
 
@@ -8,6 +8,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 \
 WORKDIR /src
 COPY rust/csv_tables/Cargo.toml rust/csv_tables/Cargo.lock rust/csv_tables/build.rs ./
 COPY rust/csv_tables/src ./src
+ENV PYO3_PYTHON=/usr/bin/python3
+RUN cargo build --locked --release
+
+FROM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS markdown-blocks
+
+RUN apt-get update && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY rust/markdown_blocks/Cargo.toml rust/markdown_blocks/Cargo.lock rust/markdown_blocks/build.rs ./
+COPY rust/markdown_blocks/src ./src
 ENV PYO3_PYTHON=/usr/bin/python3
 RUN cargo build --locked --release
 
@@ -33,9 +44,12 @@ COPY harness_core/ ./harness_core/
 COPY rust/csv_tables/python/csv_tables /build/rust/csv_tables/python/csv_tables
 COPY --from=csv-tables /src/target/release/libcsv_tables.so \
      /build/rust/csv_tables/python/csv_tables/_native.abi3.so
+COPY rust/markdown_blocks/python/markdown_blocks /build/rust/markdown_blocks/python/markdown_blocks
+COPY --from=markdown-blocks /src/target/release/libmarkdown_blocks.so \
+     /build/rust/markdown_blocks/python/markdown_blocks/_native.abi3.so
 
-# Set PYTHONPATH. The csv_tables path is where the frozen indexing worker imports the extension.
-ENV PYTHONPATH="/build:/build/rust/csv_tables/python:$PYTHONPATH"
+# Set PYTHONPATH. These paths are where the frozen indexing worker imports the extensions.
+ENV PYTHONPATH="/build:/build/rust/csv_tables/python:/build/rust/markdown_blocks/python:$PYTHONPATH"
 
 # Build binaries
 RUN pyinstaller --hidden-import=requests --hidden-import=urllib3 \
@@ -43,7 +57,8 @@ RUN pyinstaller --hidden-import=requests --hidden-import=urllib3 \
     --hidden-import=dateutil.zoneinfo --collect-all=requests --hidden-import=pydantic \
     --hidden-import=pydantic-core --hidden-import=pydantic.deprecated.decorator \
     --collect-submodules=dependency_injector --collect-all=dateutil \
-    --hidden-import=csv_tables --collect-all=csv_tables app/indexing_main.py
+    --hidden-import=csv_tables --collect-all=csv_tables \
+    --hidden-import=markdown_blocks --collect-all=markdown_blocks app/indexing_main.py
 
 RUN pyinstaller --hidden-import=requests --hidden-import=urllib3 \
     --hidden-import=app.connectors_main --hidden-import=dateutil --hidden-import=dateutil.tz \

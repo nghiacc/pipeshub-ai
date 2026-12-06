@@ -42,6 +42,17 @@ COPY backend/python/rust/csv_tables/src ./src
 ENV PYO3_PYTHON=/usr/local/bin/python3
 RUN cargo build --locked --release
 
+# The markdown block walk. Same toolchain and the same rule: no cargo in the runtime image.
+FROM ${PYTHON_DEPS_IMAGE} AS markdown-blocks
+WORKDIR /src
+COPY backend/python/rust/markdown_blocks/Cargo.toml \
+     backend/python/rust/markdown_blocks/Cargo.lock \
+     backend/python/rust/markdown_blocks/build.rs \
+     ./
+COPY backend/python/rust/markdown_blocks/src ./src
+ENV PYO3_PYTHON=/usr/local/bin/python3
+RUN cargo build --locked --release
+
 
 FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS node-runtime
 
@@ -195,6 +206,10 @@ COPY backend/python/harness_engines/ /app/python/harness_engines/
 COPY backend/python/rust/csv_tables/python/csv_tables /app/python/rust/csv_tables/python/csv_tables
 COPY --from=csv-tables /src/target/release/libcsv_tables.so \
      /app/python/rust/csv_tables/python/csv_tables/_native.abi3.so
+# Beside the app, where markdown_blocks_model.py loads it. A missing library keeps the Python walker.
+COPY backend/python/rust/markdown_blocks/python/markdown_blocks /app/python/rust/markdown_blocks/python/markdown_blocks
+COPY --from=markdown-blocks /src/target/release/libmarkdown_blocks.so \
+     /app/python/rust/markdown_blocks/python/markdown_blocks/_native.abi3.so
 # The engine image build files (Dockerfiles, licences, the pinned tool locks), beside this release's allowlist, so
 # `install.sh --enable-engines` builds the engine images from the pinned app image instead of downloading source it
 # could not verify (supply chain DOWNLOAD-HASH). The installer copies them out with harness_engines' allowlist.json and
@@ -208,7 +223,9 @@ RUN sh /app/engine-src/deployment/sandbox-images/check-build-files.sh /app/pytho
 # start time and kept the compiler's peak in its heap: the idle harness worker held about 45 MiB of it (R25OPS-FU-1).
 RUN python -m compileall -q -j 0 /app/python/app /app/python/harness_core /app/python/harness_engines \
         /app/python/rust/csv_tables/python \
- && cd /app/python && python -c 'from app.modules.parsers.csv.table_detection import read_csv_tables, _CsvTablesRust; assert _CsvTablesRust.fn, "csv_tables did not load"; rows = read_csv_tables(b"id,name\n1,Ada\n")[0]["raw_rows"]; assert rows == [["id", "name"], ["1", "Ada"]]'
+        /app/python/rust/markdown_blocks/python \
+ && cd /app/python && python -c 'from app.modules.parsers.csv.table_detection import read_csv_tables, _CsvTablesRust; assert _CsvTablesRust.fn, "csv_tables did not load"; rows = read_csv_tables(b"id,name\n1,Ada\n")[0]["raw_rows"]; assert rows == [["id", "name"], ["1", "Ada"]]' \
+ && python -c 'from app.modules.parsers.markdown.markdown_blocks_model import _Rust, container_from_rust; assert _Rust.model, "markdown_blocks did not load"; data = container_from_rust("## Section\n\nSome text.\n", None, None).blocks[0].data; assert data == "## Section\nSome text.", data'
 
 # The durable worker imports the query container directly, unlike query_main
 # which imports edition_config first. Instantiate it during the image build so
