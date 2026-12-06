@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import csv
 import io
-from typing import Any, TextIO
+from typing import TYPE_CHECKING, Any, TextIO
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 from app.modules.parsers.text_decoding import decode_text
 
@@ -172,13 +175,39 @@ def find_tables(all_rows: list[list[Any]]) -> list[dict[str, Any]]:
     return tables
 
 
+class _CsvTablesRust:
+    """The extension's ``read_csv_tables``, or None when the library did not load.
+
+    The parse worker pickles ``read_csv_tables`` by its module name. Replacing that
+    function with the native one would not survive the trip, so the native function
+    stays here and the Python function calls it.
+    """
+
+    fn: Callable[..., list[dict[str, Any]] | None] | None = None
+
+
+def _csv_tables_rust_on() -> bool:
+    """False when this process was asked to keep the Python reader."""
+    import os
+
+    if os.environ.get("RUST_ANYTHING_MODE") == "old":
+        return False
+    if os.environ.get("RUST_ANYTHING_UNIT_CSV_TABLES") == "original":
+        return False
+    return True
+
+
 def read_csv_tables(
     content: bytes | str, delimiter: str = ",", quotechar: str = '"'
 ) -> list[dict[str, Any]] | None:
     """Read rows and find the tables in them, as one function a parse worker can be sent.
 
-    ``None`` when the file has no rows.
+    ``None`` when the file has no rows. The Rust library runs when it loaded;
+    a missing library keeps the Python body.
     """
+    rust = _CsvTablesRust.fn
+    if rust is not None and _csv_tables_rust_on():
+        return rust(content, delimiter, quotechar)
     try:
         all_rows = read_raw_rows(io.StringIO(decode_text(content)), delimiter, quotechar)
     except Exception as e:
@@ -186,3 +215,45 @@ def read_csv_tables(
     if not all_rows:
         return None
     return find_tables(all_rows)
+
+
+# >>> rust-anything: csv_tables is on. `rust-anything disable ../../../../rust/csv_tables` removes this block.
+def _rust_anything_csv_tables() -> None:
+    import importlib
+    import os
+    import sys
+
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_CSV_TABLES") == "original":
+        return
+
+    def from_tree() -> object | None:
+        here = os.path.dirname(os.path.abspath(__file__))
+        folder = os.path.normpath(
+            os.path.join(here, "../../../../rust/csv_tables/python")
+        )
+        if not os.path.isdir(folder):
+            return None
+        sys.path.insert(0, folder)
+        try:
+            return importlib.import_module("csv_tables")
+        except ImportError:
+            return None
+        finally:
+            sys.path.remove(folder)
+
+    native = None
+    try:
+        native = importlib.import_module("csv_tables")
+    except ImportError:
+        native = from_tree()
+    if native is None:
+        if mode == "new":
+            raise ImportError("csv_tables")
+        return
+    _CsvTablesRust.fn = native.read_csv_tables
+
+
+_rust_anything_csv_tables()
+del _rust_anything_csv_tables
+# <<< rust-anything: csv_tables

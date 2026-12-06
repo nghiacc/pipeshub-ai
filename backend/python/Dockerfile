@@ -1,3 +1,16 @@
+# The CSV parse worker's Rust reader. abi3, so the bookworm interpreter is enough;
+# the indexing image runs CPython 3.12 and loads the same .so.
+FROM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS csv-tables
+
+RUN apt-get update && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY rust/csv_tables/Cargo.toml rust/csv_tables/Cargo.lock rust/csv_tables/build.rs ./
+COPY rust/csv_tables/src ./src
+ENV PYO3_PYTHON=/usr/bin/python3
+RUN cargo build --locked --release
+
 ##### BUILD STAGE ########
 FROM python:3.12@sha256:cad37dd20c7cac861af9003af8796d03ea7a998ec1e3a664429740fc9d7d2691 AS builder
 
@@ -17,16 +30,20 @@ RUN PYTHON=/venv/bin/python PIP_NO_CACHE_DIR=1 sh requirements/install.sh runtim
 # Copy application files
 COPY app/ ./app/
 COPY harness_core/ ./harness_core/
+COPY rust/csv_tables/python/csv_tables /build/rust/csv_tables/python/csv_tables
+COPY --from=csv-tables /src/target/release/libcsv_tables.so \
+     /build/rust/csv_tables/python/csv_tables/_native.abi3.so
 
-# Set PYTHONPATH
-ENV PYTHONPATH="/build:$PYTHONPATH"
+# Set PYTHONPATH. The csv_tables path is where the frozen indexing worker imports the extension.
+ENV PYTHONPATH="/build:/build/rust/csv_tables/python:$PYTHONPATH"
 
 # Build binaries
 RUN pyinstaller --hidden-import=requests --hidden-import=urllib3 \
     --hidden-import=app.indexing_main --hidden-import=dateutil --hidden-import=dateutil.tz \
     --hidden-import=dateutil.zoneinfo --collect-all=requests --hidden-import=pydantic \
     --hidden-import=pydantic-core --hidden-import=pydantic.deprecated.decorator \
-    --collect-submodules=dependency_injector --collect-all=dateutil app/indexing_main.py
+    --collect-submodules=dependency_injector --collect-all=dateutil \
+    --hidden-import=csv_tables --collect-all=csv_tables app/indexing_main.py
 
 RUN pyinstaller --hidden-import=requests --hidden-import=urllib3 \
     --hidden-import=app.connectors_main --hidden-import=dateutil --hidden-import=dateutil.tz \
