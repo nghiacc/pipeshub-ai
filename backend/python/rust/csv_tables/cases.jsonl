@@ -1,0 +1,132 @@
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [228]}, "src/a/b.ts", "a:b:c"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [227, 113, 46, 165, 125]}, "s", "./x/**/*.json"], "error": "DelimitedReadError: \"quotechar\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [[], "Hello Worldünïcödé", {"$undefined": true}], "error": "DelimitedReadError: 'list' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": [null, "Hello World", "a😀b😀c"], "error": "DelimitedReadError: 'NoneType' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": ["src/a/b.tsns:key.path", "ünïcödé:", "a"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["hello world日本語のテキスト", {"$undefined": true}, "a"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [".leading", "ΣΊΣΥΦΟΣ", "trailing."], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [76, 253]}, "é﻿bom", "abc"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [154]}, {"$undefined": true}, "a.b.c"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [231, 224, 187, 192, 48]}, "trailing.", "HELLO"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["", "  padded  ", "a..b"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a:b:c", "{name} has {count} items", ""], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [75, 53, 188]}, "tab\tseparated", "hello world"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["abc", "a.b.c", "Hello World"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["HELLOsrc/a/b.ts", ":", "line1\nline2"], "error": "DelimitedReadError: \"quotechar\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [102, 234, 175, 215, 40]}, {"$undefined": true}, "a😀b😀ca.b.c"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["😀", "Hello World", "😀"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["😀", ".leading", "  padded  Hello World"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [216, 64]}, "emoji 👍🏽 mix", "ab"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["ΣΊΣΥΦΟΣ", "ns:key.path", "Hello World"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["日本語のテキストline1\nline2", {"$undefined": true}, "abc﻿bom"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["abc", "Hello World", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [135]}, "﻿bom"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": []}, {"$undefined": true}, "日本語のテキスト"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [true, "abc", {"$undefined": true}], "error": "DelimitedReadError: 'bool' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": ["line1\nline2", {"$undefined": true}, "a:b:c"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["hello", "İstanbul", "NB"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": []}, {"$undefined": true}, ""], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [null, {"$undefined": true}, "abc﻿bom"], "error": "DelimitedReadError: 'NoneType' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": ["tab\tseparated  padded  ", "straße"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["😀", "hello world", "a..b"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["", "a..b", "İstanbul"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [50, 77, 81, 127]}, ":", "HELLO"], "error": "DelimitedReadError: \"quotechar\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [183, 197, 217, 189]}, {"$undefined": true}], "ok": [{"raw_rows": [["·ÅÙ½"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [98, 178, 167]}, "hello", "emoji 👍🏽 mix"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["😀", {"$undefined": true}, "😀"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [true, "", "hello"], "error": "DelimitedReadError: 'bool' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [234]}, {"$undefined": true}, "src/a/b.ts"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["本", "日本語のテキスト", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [["a", 1], {"$undefined": true}], "error": "DelimitedReadError: 'list' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [204, 69, 163, 236]}, "a😀b😀c", "a.b.c"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [42, 151]}, {"$undefined": true}, "日本語のテキスト./x/**/*.json"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": []}, "﻿bom", "src/a/b.ts"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [246]}, {"$undefined": true}, "hello worldHELLO"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["é", {"$undefined": true}, "İstanbul"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["a😀b😀c", "hello world", "a..b"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["emoji 👍🏽 mix", "src/a/b.ts", "a..b"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": []}, "İstanbul", "./x/**/*.json"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [239, 196, 86]}, ":", ".leading:"], "error": "DelimitedReadError: \"quotechar\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["hello", {"$undefined": true}, {"$undefined": true}], "ok": [{"raw_rows": [["hello"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [18, 136]}, "😀", "😀"], "ok": [{"raw_rows": [["\u0012ˆ"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["😀", {"$undefined": true}, "trailing."], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}, {"$undefined": true}], "ok": [{"raw_rows": [["ΣΊΣΥΦΟΣ"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [246, 40, 9]}, "_name-1", "key_name-1"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [169]}, "﻿bom"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["src/a/b.ts", {"$undefined": true}], "ok": [{"raw_rows": [["src/a/b.ts"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["HELLO", {"$undefined": true}, "line1\nline2"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [{"a": {"b": "c"}}, "Hello World", "日本語のテキスト"], "error": "DelimitedReadError: 'dict' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": ["c", "日本語のテキスト", "abc:"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [null, "﻿bom", {"$undefined": true}], "error": "DelimitedReadError: 'NoneType' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": ["hello world", {"$undefined": true}, "😀  padded  "], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": []}, "HELLO日本語のテキスト", "line1\nline2"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [140, 183, 141, 90]}, "Hello World", "a😀b😀c"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [125, 17, 205, 110, 181]}, "日本語のテキスト", "テ"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [201, 62, 145, 224, 10]}, ".leading", "é"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["", {"$undefined": true}, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [150, 245, 80, 81, 128]}, {"$undefined": true}, "a..b"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [145, 235, 205, 67]}, "😀", "abc"], "error": "DelimitedReadError: \"quotechar\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [0, "Hello World"], "error": "DelimitedReadError: 'int' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": ["line1\nline2", ":", ""], "error": "DelimitedReadError: \"quotechar\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [true, {"$undefined": true}, "﻿bom"], "error": "DelimitedReadError: 'bool' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": []}, {"$undefined": true}, "a:b:c"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [63, 5, 168, 97]}, "İstanbul", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a", "trailing.Hello World", "a"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["hello"], "ok": [{"raw_rows": [["hello"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [210, 198]}, {"$undefined": true}, "a.b.c"], "error": "DelimitedReadError: \"delimiter\" must be string, not NoneType", "post": true}
+{"fn": "read_csv_tables", "args": ["ünïcödé", "İstanbul", "emoji 👍🏽 mix"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["N", "abc", "./x/**/*.json"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": [true, "", "a.leading"], "error": "DelimitedReadError: 'bool' object has no attribute 'startswith'", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", {"$undefined": true}, {"$undefined": true}], "ok": [{"raw_rows": [["a.b.c"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "héllo wörld", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "👍🏽 thumbs", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "日本語", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "é", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbul", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "straße", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "ılık ırmak", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "👨‍👩‍👧 family", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "a b", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "ΣΊΣΥΦΟΣ", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "a😀b", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "﻿bom", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "a²b x½ y①", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "aⅠb Ⅻ", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "a𐐀b 𝐀bc", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "कि ٣٤", {"$undefined": true}], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "héllo wörld"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "👍🏽 thumbs"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "日本語"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", ""], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "é"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "İstanbul"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "straße"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "ılık ırmak"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "👨‍👩‍👧 family"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "a b"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "ΣΊΣΥΦΟΣ"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "a😀b"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "﻿bom"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "a²b x½ y①"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "aⅠb Ⅻ"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "a𐐀b 𝐀bc"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["a.b.c", "İstanbulİstanbul", "कि ٣٤"], "error": "DelimitedReadError: \"delimiter\" must be a 1-character string", "post": true}
+{"fn": "read_csv_tables", "args": ["id,name\n1,Ada\n2,Grace\n\n\nx,y\n9,8\n"], "ok": [{"raw_rows": [["id", "name"], ["1", "Ada"], ["2", "Grace"]], "start_row": 1, "end_row": 3, "start_col": 0}, {"raw_rows": [["x", "y"], ["9", "8"]], "start_row": 6, "end_row": 7, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a\n\nb\n"], "ok": [{"raw_rows": [["a"], ["null"], ["b"]], "start_row": 1, "end_row": 3, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a,b\n\n\nc,d\n"], "ok": [{"raw_rows": [["a", "b"]], "start_row": 1, "end_row": 1, "start_col": 0}, {"raw_rows": [["c", "d"]], "start_row": 4, "end_row": 4, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["  a  , b \n"], "ok": [{"raw_rows": [["a", "b"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["id\tname\n1\tAda\n", "\t"], "ok": [{"raw_rows": [["id", "name"], ["1", "Ada"]], "start_row": 1, "end_row": 2, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": [""], "ok": null, "post": true}
+{"fn": "read_csv_tables", "args": ["\n"], "ok": [], "post": true}
+{"fn": "read_csv_tables", "args": ["a,\"b\nc\",d\n"], "ok": [{"raw_rows": [["a", "b\nc", "d"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a,\"b\"\"c\"\n"], "ok": [{"raw_rows": [["a", "b\"c"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["café,naïve\n1,2\n"], "ok": [{"raw_rows": [["café", "naïve"], ["1", "2"]], "start_row": 1, "end_row": 2, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [239, 187, 191, 97, 44, 98, 10, 49, 44, 50, 10]}], "ok": [{"raw_rows": [["a", "b"], ["1", "2"]], "start_row": 1, "end_row": 2, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": [{"$bytes": [128, 44, 65, 10]}], "ok": [{"raw_rows": [["€", "A"]], "start_row": 1, "end_row": 1, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a,b\r\n1,2\r\n"], "ok": [{"raw_rows": [["a", "b"], ["1", "2"]], "start_row": 1, "end_row": 2, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a\rb"], "error": "DelimitedReadError: new-line character seen in unquoted field - do you need to open the file with newline=''?", "post": true}
+{"fn": "read_csv_tables", "args": ["a;b\n1;2\n"], "kwargs": {"delimiter": ";"}, "ok": [{"raw_rows": [["a", "b"], ["1", "2"]], "start_row": 1, "end_row": 2, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a,b,\n1,2,\n"], "ok": [{"raw_rows": [["a", "b"], ["1", "2"]], "start_row": 1, "end_row": 2, "start_col": 0}], "post": true}
+{"fn": "read_csv_tables", "args": ["a,   \n1,2\n"], "ok": [{"raw_rows": [["a", "null"], ["1", "2"]], "start_row": 1, "end_row": 2, "start_col": 0}], "post": true}
