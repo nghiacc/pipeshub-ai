@@ -8,8 +8,9 @@ It prints counts and seconds only.
 A profile of this script (rust-anything 5.1.1) put
 ``convert_markdown_to_blocks`` at 78% of the run, most of that inside
 markdown-it, and ``read_csv_tables`` at 16%, with ``get_table`` the largest
-block of time in this repository. The port of that call is
-``rust/csv_tables``. Plain text was 2% and stays in Python.
+block of time in this repository. Those two calls are
+``rust/markdown_blocks`` and ``rust/csv_tables``. Plain text was 2% and stays
+in Python.
 
 Run from ``backend/python``:
 

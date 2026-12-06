@@ -1,4 +1,6 @@
 rust/csv_tables/target
 rust/csv_tables/**/__pycache__
+rust/markdown_blocks/target
+rust/markdown_blocks/**/__pycache__
 **/__pycache__
 **/*.pyc

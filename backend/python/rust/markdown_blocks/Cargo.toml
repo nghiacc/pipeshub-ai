@@ -1,0 +1,21 @@
+[package]
+name = "markdown_blocks"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Rust port of the markdown block walk in markdown_to_blocks.py"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
+pulldown-cmark = "0.13"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

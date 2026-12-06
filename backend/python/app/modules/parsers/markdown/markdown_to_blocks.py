@@ -30,6 +30,7 @@ from app.modules.parsers.markdown.linear_image_search import (
     MD_IMAGE_NESTED,
     LinearImageSearch,
 )
+from app.modules.parsers.markdown.markdown_blocks_model import container_from_rust
 from app.modules.parsers.text_splitting import split_long_text
 from app.modules.transformers.block_container_validator import strip_base64_images
 
@@ -231,6 +232,9 @@ class MarkdownToBlocksConverter:
         Returns:
             Populated BlocksContainer with blocks and block_groups.
         """
+        rust = container_from_rust(markdown_content, caption_map, page_number)
+        if rust is not None:
+            return rust
         tokens = self._md.parse(markdown_content)
         walker = _TokenWalker(
             markdown_content=markdown_content,
